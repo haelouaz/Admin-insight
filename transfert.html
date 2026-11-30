@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Transfert</title><p id="m">Transfert en cours…</p>
+<script>
+// Page temporaire : envoie les fichiers publics de l'extension à l'onglet GitLab qui l'a ouverte.
+(async () => {
+  const f = ['index.html','adoption.css','adoption.js','licences.css','licences.js','lineage.css','lineage.js','perf.css','perf.js','rat.css','rat.js','usage.css','usage.js','tableau.extensions.1.latest.min.js'];
+  const fichiers = {};
+  for (const n of f) fichiers[n] = await (await fetch(n, {cache: 'reload'})).text();
+  if (window.opener) window.opener.postMessage({fichiers}, 'https://gitlab.com');
+  document.getElementById('m').textContent = 'Fichiers envoyés : ' + Object.keys(fichiers).length + '. Tu peux fermer cet onglet.';
+})();
+</script>
