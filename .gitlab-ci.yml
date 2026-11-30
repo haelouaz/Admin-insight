@@ -1,0 +1,15 @@
+# Publication des extensions sur GitLab Pages.
+# À chaque modification de la branche principale, GitLab copie les fichiers
+# du site (html, js, css) dans le dossier "public" et les met en ligne.
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp *.html *.js *.css public/
+    - touch public/.nojekyll
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
